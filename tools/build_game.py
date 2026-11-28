@@ -1,11 +1,25 @@
 #!/usr/bin/env python3
-"""Assemble a CHEM 3B study game from the Metabolic Marathon engine (metabolism/index.html) plus a content.js
-and a small config. Usage: python3 build_game.py <gamedir>  (reads <gamedir>/config.json and <gamedir>/content.js)"""
+"""Assemble a CHEM 3B study game from the Metabolic Marathon v1 engine plus a content.js and a small config.
+Usage: python3 build_game.py <gamedir> [--engine path/to/v1/index.html]
+       (reads <gamedir>/config.json and <gamedir>/content.js, writes <gamedir>/index.html)
+The engine must be the v1 Metabolic Marathon (journey key itsdrdan-metabolism-journey-v1). This repo's index.html is the
+v2 rebuild and will not work; the v1 engine is kept outside the repo at "Study Games/metabolism/index.html", which is
+the default when it exists."""
 import json, re, sys, os
-gd = sys.argv[1]
+args = sys.argv[1:]
+if not args or args[0].startswith('-'):
+    sys.exit(__doc__)
+gd = args[0]
+here = os.path.dirname(os.path.abspath(__file__))
+v1 = os.path.normpath(os.path.join(here, '..', '..', '..', 'metabolism', 'index.html'))   # Study Games/metabolism/index.html
+engine = args[args.index('--engine') + 1] if '--engine' in args else (v1 if os.path.exists(v1) else os.path.join(here, '..', 'index.html'))
 cfg = json.load(open(os.path.join(gd, 'config.json')))
 content = open(os.path.join(gd, 'content.js')).read()
-s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')).read()  # the engine next to this tools/ folder
+s = open(engine).read()
+if "const JKEY='itsdrdan-metabolism-journey-v1';" not in s:
+    sys.exit(f'{engine} is not the v1 Metabolic Marathon engine (this repo\'s index.html is the v2 rebuild).\n'
+             f'Pass the v1 engine with --engine; it is kept at {v1}')
+print('engine:', engine)
 
 def rep(old, new, count=1):
     global s

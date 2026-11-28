@@ -15,6 +15,6 @@ Live at https://itsdrdan.github.io/metabolism/
 - Conventions (Dr. Dan's Ch 22–24 slides): 2.5 ATP per NADH, 1.5 per FADH2, 10 per acetyl CoA, 32 per glucose, fatty acid activation costs 2 ATP,
   one less FADH2 per C=C. Students are not expected to memorize every intermediate, so pathway questions focus on start/end, location,
   reaction types and reading diagrams; full glycolysis and citric acid cycle orders are marked "Challenge".
-- `tools/build_game.py` builds other CHEM 3B games from the **v1** engine (git history before the v2 rebuild); it does not work on this v2 file.
+- `tools/build_game.py` builds other CHEM 3B games from the **v1** engine, which is not in this repo (its first commit is already v2). The v1 engine is kept at `Study Games/metabolism/index.html`, which the script uses by default; pass `--engine <path>` to use another copy. It refuses this repo's v2 file with a clear message.
 
 Game design and chemistry by ItsDrDan. Code written with AI assistance (Claude) and checked by the author. © ItsDrDan, all rights reserved; free to play, reuse by permission only (see LICENSE).
