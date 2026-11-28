@@ -2401,7 +2401,7 @@ function openBoss() {
   }).catch(e => { console.error(e); host.innerHTML = '<p class="empty">The Final Boss questions could not load. Check your connection and reload the page.</p>'; }).finally(() => FBXLOADING = false);
 }
 function bossAnswer(item, correct, info) {
-  try { if (window.ddTrack) window.ddTrack({ game: 'metabolism', course: '3B', mode: 'Final Boss', topic: (info && info.topic) || 'Metabolism', correct: !!correct }); } catch (e) {}
+  try { if (window.ddTrack) window.ddTrack({ game: 'metabolism', course: '3B', mode: 'Final Boss', topic: (info && info.topic) || 'Metabolism', correct: !!correct, ...((info&&!info.review&&item)?{item:item.id,pick:info.pick,key:0,ver:info.ver}:{}) }); } catch (e) {}
   P.tried++;
   if (correct) { P.correct++; P.boss = (P.boss || 0) + 1; P.streak++; P.best = Math.max(P.best, P.streak); P.xp += 15 + 2 * Math.min(P.streak, 5); setMood(P.streak % 5 === 0 ? 'victory' : 'correct', 3000); }
   else { P.streak = 0; setMood('oops', 2400); }
