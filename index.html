@@ -2347,7 +2347,9 @@ function whyAll(q) {
 }
 function setFeedback(kind, html) { const f = $('feedback'); f.className = 'feedback ' + kind;
   if (state.done && state.q && state.q.kind === 'choice') html = html.replace('<div class="sol">', '<div class="sol"><b>Why it’s right:</b> ') + whyAll(state.q);
-  f.innerHTML = html; }
+  f.innerHTML = html;
+  // show the feedback after a tap without pushing the question off the top (also inside Canvas, via embed.js)
+  if (html && window.ddView) ddView.reveal(f, { keep: document.querySelector('#playArea .question') }); }
 function showSolution() {
   const q = state.q; if (!q || state.done) return;
   if (!state.logged) { ddLog(false, 'gave-up'); P.tried++; bumpTopic(q.topic, false); if (state.quiz) P.streak = 0; if (state.quiz) state.quiz.results.push({ topic: q.topic, tag: q.tag, ok: false }); }
@@ -2360,6 +2362,8 @@ function showSolution() {
 }
 const coarse = () => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
 function scrollToQuestion() {
+  // ddView (embed.js) also moves the Canvas page, on iPhone too; the checks below only see the tall frame
+  if (window.ddView) { ddView.toQuestion($('play')); return; }
   const el = $('play'), r = el.getBoundingClientRect(), embedded = document.documentElement.classList.contains('dd-embedded');
   if (embedded || r.top < 0 || r.top > innerHeight * 0.35) { try { el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }
 }
