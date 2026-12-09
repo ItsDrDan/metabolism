@@ -17,4 +17,8 @@ Live at https://itsdrdan.github.io/metabolism/
   reaction types and reading diagrams; full glycolysis and citric acid cycle orders are marked "Challenge".
 - `tools/build_game.py` builds other CHEM 3B games from the **v1** engine, which is not in this repo (its first commit is already v2). The v1 engine is kept at `Study Games/metabolism/index.html`, which the script uses by default; pass `--engine <path>` to use another copy. It refuses this repo's v2 file with a clear message.
 
+- Current version: **6.1** (2026-12-08).
+- Changelog: 6.1 (2026-12-08) OpenStax-style equations: worked answers and reasons put ATP sums and carbon counts on their own centered lines (80 + 17.5 + 9 − 2 = 104.5 ATP), “a ÷ b” becomes a stacked fraction, and the reference sheet’s fatty-acid rules use an italic *n* (shared `games/brand/mathfmt.v1.js`, display only).
+- Tests: `node tools/check-whys.js` (reason for every wrong choice) and `node tools/check-mathfmt.js` (generates every topic and checks the equation layout never changes the wording; also run by `run-checks.js`).
+
 Game design and chemistry by ItsDrDan. Code written with AI assistance (Claude) and checked by the author. © ItsDrDan, all rights reserved; free to play, reuse by permission only (see LICENSE).
