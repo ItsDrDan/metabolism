@@ -298,8 +298,8 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
 <script>
 /* OpenStax-style equations (games/brand/mathfmt.v1.js, display only: answers and grading never read this).
    MD = worked answers and reasons (ATP sums like 80 + 17.5 + 9 − 2 = 104.5 ATP become centered lines; a ÷ b becomes a stacked fraction),
-   MT = prompts, choices, hints (fractions only). No italic variables in this game; "prose" words keep glossary lines (-lysis = …) left-aligned. */
-if (window.ddMath) ddMath.config({ vars: [], chem: true, prose: ['new', 'making', 'process', 'loosening', 'breaking'] });
+   MT = prompts, choices, hints (fractions only). No italic variables in this game; glossary lines (-lysis = …) stay left-aligned. */
+if (window.ddMath) ddMath.config({ vars: [], chem: true });
 /* if the centered layout would drop a character (for example the ";" in "16 C ÷ 2 = 8 acetyl CoA; 8 × 2 = 16 CO₂"), keep that text inline (fractions only) */
 const MD = h => { if (!window.ddMath || !h) return h; const o = ddMath.disp(h); return ddMath.verify(h, o).length ? ddMath.ts(h) : o; }, MT = h => window.ddMath ? ddMath.ts(h) : h;
 /* ===================== Metabolic Marathon: content ===================== */
